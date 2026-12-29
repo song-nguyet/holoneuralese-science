@@ -51,3 +51,7 @@ At K=16, clean/10%-erasure/20%-fade Top-1 is 100%, AWGN 0 dB is 99.85%, but −1
 Probe: `benchmarks/space_robust_receiver_probe.py`, 300 paired trials per cell, raw vs 4/6/8 robust-sigma coordinate clipping. Source helper in the parent package: `holoneuralese.winsorize_channel_impulses()` (new in the linked project source; not part of published 2.1.0 yet).
 
 At K=48, 4σ clipping raised Top-1 from 52.1% to 96.2% under sparse impulses and from 49.6% to 91.5% under a 16-coordinate burst. Clean accuracy stayed 97.0%; AWGN 0 dB was unchanged near 73.8%. At K=16, impulse/burst scores rose from 95.2%/96.0% to 100%. This is an opt-in sparse-outlier mitigation, not an AWGN denoiser or a general space-hardening guarantee. Full results: `benchmarks/space_robust_receiver_probe_results.jsonl`.
+
+## Scientific legitimacy audit
+
+The bilingual evidence audit, claim-by-claim verdict, and prioritized repair plan are in [`docs/scientific_legitimacy_audit.md`](docs/scientific_legitimacy_audit.md). It distinguishes mathematical correctness, synthetic measurements, real-embedding evidence, engineering utility, and unsupported generalizations.
