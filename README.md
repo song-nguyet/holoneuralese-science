@@ -59,3 +59,7 @@ The bilingual evidence audit, claim-by-claim verdict, and prioritized repair pla
 ## Receiver operating-envelope falsification
 
 `benchmarks/space_burst_operating_envelope.py` measures 54 cells: K=16/48, burst lengths 1/16/64, amplitude 0/4/12× capsule coordinate RMS, raw/4σ/6σ clipping, 30 independent transmissions/cell. A 4σ filter lifts K=48 Top-1 from 50.3% to 90.8% for a 16-coordinate 12×RMS burst, but only from 15.1% to 63.1% for a 64-coordinate 12×RMS burst; 6σ reaches 39.1%. K=16 reaches 98.3% for that long burst with 4σ. The residual vector error remains >1.0 at K=48, so recovery is incomplete. This falsifies any claim that winsorization makes strong burst channels generally safe. Raw data: `benchmarks/space_burst_operating_envelope_results.jsonl`.
+
+## Long paired validation (1,000 trials/cell)
+
+`benchmarks/space_receiver_longrun.py` runs 10,000 transmissions across K=16/48 × five channel cases. Raw and 4σ receiver use the same draws; 3,000-replicate bootstrap CIs are over paired trial-level Top-1 deltas. At K=48: sparse impulse 53.43%→96.50% (gain +43.07 pp, CI +42.01…+44.11); 16-sample burst 49.47%→91.57% (+42.10 pp, CI +41.68…+42.52); 64-sample burst 15.98%→64.34% (+48.36 pp, CI +47.92…+48.81). AWGN 0 dB remains 73.80% with a CI including zero. At K=16, 64-sample burst is 49.46%→99.17%. Thus clipping is strongly useful for sparse/short burst noise but still does not make long bursts reliable at high load. Synthetic channel only.

@@ -168,3 +168,7 @@ mạnh ngắn nhưng không đủ cho burst dài khi tải cao: K=48, 64 tọa �
 RMS mỗi tọa độ chỉ tăng Top‑1 từ 15,1% lên 63,1%, sai số vector dư vẫn >1,0.
 Hàm phải tiếp tục là tùy chọn; tài liệu không được mô tả nó như biện pháp
 chống burst tổng quát.
+
+### Long-run receiver validation / Xác nhận dài hạn bộ lọc
+
+A paired 1,000-trial/cell run with bootstrap intervals confirms the pattern: K=48 impulse 53.43%→96.50%, 16-sample burst 49.47%→91.57%, while 64-sample burst only 15.98%→64.34%; AWGN 0 dB shows no material gain. / Thí nghiệm ghép cặp 1.000 lượt mỗi ô xác nhận xu hướng: K=48, xung 53,43%→96,50%, burst 16 mẫu 49,47%→91,57%, nhưng burst 64 mẫu chỉ 15,98%→64,34%; AWGN 0 dB không cải thiện đáng kể.
