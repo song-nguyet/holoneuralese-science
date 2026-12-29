@@ -39,3 +39,9 @@ Code and protocol: [song-nguyet/holoneuralese](https://github.com/song-nguyet/ho
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
+
+## Space-link channel Monte Carlo (2026-12-31)
+
+`benchmarks/space_channel_monte_carlo.py` runs 9,000 independent transmissions: d=1024, 128-item codebook, K=16 and K=48, 500 channel realizations per scenario/load. Scenarios are AWGN at 20/10/0/−10 dB, 10% coordinate erasure, 1–4 impulsive coordinate errors, a 16-sample burst, and 20% coordinate block fade. Per-trial outputs and confidence intervals are in `benchmarks/space_channel_monte_carlo_results.jsonl`.
+
+At K=16, clean/10%-erasure/20%-fade Top-1 is 100%, AWGN 0 dB is 99.85%, but −10 dB falls to 44.3%. At K=48, clean is 97.0%, AWGN 0 dB is 74.0%, −10 dB is 13.1%, and impulsive/burst interference gives 52.3%/49.5%. This supports tolerance to missing coordinates in these settings but rejects a blanket space-resilience claim. These are synthetic coordinate-domain channels, not RF link budgets, orbital simulations, or hardware radiation tests.
