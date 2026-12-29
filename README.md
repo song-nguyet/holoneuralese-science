@@ -128,3 +128,56 @@ input sai định dạng, xác thực sequence, từ chối replay và đảo th
 hạn. Đây là test triển khai, không phải kiểm toán bảo mật độc lập hay xác nhận
 triển khai thực tế. Mã đã có trên nhánh repo chính; bản PyPI hiện hành chưa được
 cập nhật để chứa optional extra này.
+
+## Unicode text-feature stress / Thử sức encoder văn bản Unicode
+
+`benchmarks/unicode_text_feature_stress.py` compares the previous ASCII-only
+normalizer with the NFKC plus Unicode-aware normalizer now in the parent
+package. It uses 8 script groups, 5 seeded codebooks per group, 1,000
+synthetic role-coded strings per codebook, 128 held-out identity queries, and
+128-dimensional hashed text features. Raw per-seed records are in
+`benchmarks/unicode_text_feature_stress_results.jsonl`.
+
+For Cyrillic, Arabic, Devanagari, Han, Japanese, and Greek, the old cleaner
+removed every value token: each 1,000-entry role-coded codebook collapsed to
+one feature vector, and deterministic Top-1 was 1/128 (0.781%) because all
+scores tied and `argmax` chose the first entry. The Unicode candidate retained
+all 1,000 vectors and reached 100% on the exact and separator-variant identity
+queries. English ASCII stayed at 100% under both. Vietnamese role-coded
+identity was already high because some unaccented letters survived, but a
+separate tone-mark probe preserved only 8/24 distinct forms with the old
+cleaner and 24/24 with the candidate. NFKC also equated fullwidth ASCII and
+composed/decomposed Vietnamese forms in the tested probes.
+
+The candidate only improves orthographic input preservation. These seeded
+fixtures do not test language understanding, translation, natural paraphrase,
+cross-language alignment, or real user queries. The 100% identity score is a
+representation check, not a semantic accuracy claim. The run used Python
+3.14.10 / Unicode database 16.0.0 and took about 20 seconds on the owner host.
+
+Reproduce with Python 3.10+ and NumPy:
+
+```sh
+python benchmarks/unicode_text_feature_stress.py
+```
+
+`benchmarks/unicode_text_feature_stress.py` chạy phép đối chiếu giữa bộ lọc
+ASCII cũ và bộ lọc Unicode NFKC mới trong repo chính. Thí nghiệm có 8 nhóm
+chữ viết, 5 codebook seed mỗi nhóm, 1.000 chuỗi role-coded tổng hợp mỗi
+codebook, 128 truy vấn identity và feature vector 128 chiều. Dữ liệu thô theo
+seed nằm trong `benchmarks/unicode_text_feature_stress_results.jsonl`.
+
+Ở Cyrillic, Arabic, Devanagari, Han, tiếng Nhật và Greek, bộ lọc cũ xóa hết
+phần value: mỗi codebook 1.000 phần tử sụp còn một vector; Top-1 tất định là
+1/128 (0,781%) do mọi score hòa và `argmax` chọn phần tử đầu. Candidate Unicode
+giữ đủ 1.000 vector và đạt 100% ở truy vấn identity nguyên văn cũng như biến
+thể dấu phân cách. Tiếng Anh ASCII vẫn đạt 100% ở cả hai. Identity tiếng Việt
+đã cao vì còn một số chữ không dấu, nhưng phép thử dấu thanh riêng chỉ giữ
+được 8/24 dạng khác nhau ở bộ lọc cũ và 24/24 ở candidate. NFKC cũng làm hai
+dạng fullwidth ASCII và Unicode tổ hợp/tách rời giống nhau trong các probe.
+
+Candidate chỉ cải thiện việc giữ biểu diễn ký tự. Fixture seed không kiểm tra
+hiểu ngôn ngữ, dịch, paraphrase tự nhiên, căn chỉnh xuyên ngôn ngữ hay truy vấn
+người dùng thật. Điểm identity 100% là kiểm tra biểu diễn, không phải độ chính
+xác ngữ nghĩa. Lượt chạy dùng Python 3.14.10 / Unicode database 16.0.0, mất
+khoảng 20 giây trên máy chạy thí nghiệm.
