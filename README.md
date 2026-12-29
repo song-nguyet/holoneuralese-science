@@ -45,3 +45,9 @@ MIT, matching the parent project. Experiment results are provided for reproducib
 `benchmarks/space_channel_monte_carlo.py` runs 9,000 independent transmissions: d=1024, 128-item codebook, K=16 and K=48, 500 channel realizations per scenario/load. Scenarios are AWGN at 20/10/0/−10 dB, 10% coordinate erasure, 1–4 impulsive coordinate errors, a 16-sample burst, and 20% coordinate block fade. Per-trial outputs and confidence intervals are in `benchmarks/space_channel_monte_carlo_results.jsonl`.
 
 At K=16, clean/10%-erasure/20%-fade Top-1 is 100%, AWGN 0 dB is 99.85%, but −10 dB falls to 44.3%. At K=48, clean is 97.0%, AWGN 0 dB is 74.0%, −10 dB is 13.1%, and impulsive/burst interference gives 52.3%/49.5%. This supports tolerance to missing coordinates in these settings but rejects a blanket space-resilience claim. These are synthetic coordinate-domain channels, not RF link budgets, orbital simulations, or hardware radiation tests.
+
+## Receiver contribution: MAD impulse winsorization (2026-12-31)
+
+Probe: `benchmarks/space_robust_receiver_probe.py`, 300 paired trials per cell, raw vs 4/6/8 robust-sigma coordinate clipping. Source helper in the parent package: `holoneuralese.winsorize_channel_impulses()` (new in the linked project source; not part of published 2.1.0 yet).
+
+At K=48, 4σ clipping raised Top-1 from 52.1% to 96.2% under sparse impulses and from 49.6% to 91.5% under a 16-coordinate burst. Clean accuracy stayed 97.0%; AWGN 0 dB was unchanged near 73.8%. At K=16, impulse/burst scores rose from 95.2%/96.0% to 100%. This is an opt-in sparse-outlier mitigation, not an AWGN denoiser or a general space-hardening guarantee. Full results: `benchmarks/space_robust_receiver_probe_results.jsonl`.
