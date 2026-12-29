@@ -67,3 +67,7 @@ The bilingual evidence audit, claim-by-claim verdict, and prioritized repair pla
 ## Cross-model alignment under poisoned anchors
 
 `benchmarks/alignment_anchor_poisoning.py` evaluates 16 synthetic cells (d=64/128, d or 2d anchors, 0/10/20/30% corrupted training correspondences), 20 seeds/cell, 256 held-out pairs, 3% embedding noise. At d=64 with 2d anchors and 20% poison, residual-trimmed Procrustes improves held-out cosine 0.815→0.957; at 30% poison, 0.723→0.893. With only d anchors, the full-rank fit cannot trim observations and shows no improvement. Top-1 often saturates at 100%, so cosine exposes degradation hidden by retrieval accuracy. This is synthetic evidence only, not validation on real model pairs.
+
+## Resonator compositional interference
+
+`benchmarks/resonator_compositional_interference.py` tests one full-weight target triple with 0/1/3 half-weight distractor triples (d=512, 40 trials/cell). Exact target recovery for 20-item factor codebooks is 87.5% without distractors and 82.5% with either 1 or 3 distractors. The confidence gate returned no confident nonexistent triple in 240 trials, but can select a real lower-weight distractor: any-real-triple recovery was 90–92.5%, above exact-target recovery. This limits “exact factorization” claims under larger codebooks and multi-triple superposition; the study is synthetic.
