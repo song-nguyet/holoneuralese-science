@@ -81,3 +81,14 @@ The suite exposed scale-dependent resonator confidence: unnormalized random vect
 ## Long resonator confidence calibration
 
 One billion calls was not feasible: a 1,000-call pilot took 6.7 seconds, or roughly 77 days for 1e9 calls. We ran 10,002 actual API calls: 5,001 random non-composites and 5,001 exact composites, d=64, six items per codebook, at scales 1e-4/1/1e4. With confidence threshold 0.5, random-null false confidence was 2/1,667 (0.12%) at scales 1e-4 and 1, 0/1,667 at 1e4; positive composite confidence/exact recovery was 80.4–82.7%. Score is clamped to [-1,1], but the threshold remains imperfect. Small-d synthetic calibration only. See raw results in `benchmarks/resonator_confidence_10k_results.jsonl`.
+
+## Confidence field semantics
+
+The parent API defines `similarity` as normalized reconstruction cosine,
+not as a probability that a factor triple is correct. `confident` is only the
+boolean result of comparing that score with the supplied
+`confidence_threshold` (default 0.5). The threshold must be calibrated on
+held-out data for the intended task and codebook; the 10,002-call run above is
+small-d synthetic evidence and does not provide a general calibration.
+The parent API returns both the threshold and the explicit semantics tag:
+`normalized_reconstruction_cosine_threshold_not_probability`.
