@@ -55,3 +55,7 @@ At K=48, 4σ clipping raised Top-1 from 52.1% to 96.2% under sparse impulses and
 ## Scientific legitimacy audit
 
 The bilingual evidence audit, claim-by-claim verdict, and prioritized repair plan are in [`docs/scientific_legitimacy_audit.md`](docs/scientific_legitimacy_audit.md). It distinguishes mathematical correctness, synthetic measurements, real-embedding evidence, engineering utility, and unsupported generalizations.
+
+## Receiver operating-envelope falsification
+
+`benchmarks/space_burst_operating_envelope.py` measures 54 cells: K=16/48, burst lengths 1/16/64, amplitude 0/4/12× capsule coordinate RMS, raw/4σ/6σ clipping, 30 independent transmissions/cell. A 4σ filter lifts K=48 Top-1 from 50.3% to 90.8% for a 16-coordinate 12×RMS burst, but only from 15.1% to 63.1% for a 64-coordinate 12×RMS burst; 6σ reaches 39.1%. K=16 reaches 98.3% for that long burst with 4σ. The residual vector error remains >1.0 at K=48, so recovery is incomplete. This falsifies any claim that winsorization makes strong burst channels generally safe. Raw data: `benchmarks/space_burst_operating_envelope_results.jsonl`.
