@@ -92,3 +92,39 @@ held-out data for the intended task and codebook; the 10,002-call run above is
 small-d synthetic evidence and does not provide a general calibration.
 The parent API returns both the threshold and the explicit semantics tag:
 `normalized_reconstruction_cosine_threshold_not_probability`.
+
+## Optional authenticated transport / Vận chuyển xác thực tùy chọn (2026-12-29)
+
+The parent repository now contains an optional AES-256-GCM transport wrapper
+for serialized capsule bytes. It requires a 32-byte key, uses a 96-bit nonce,
+authenticates caller-supplied associated data, and bounds payloads at 4 MiB.
+The basic envelope does not reject replay. A sequenced envelope authenticates
+a 64-bit sequence number and can be checked with the thread-safe in-process
+`ReplayWindow`, which allows bounded reordering and rejects duplicates or
+sequences outside its window. Its state is memory-only: restart persistence,
+coordination across receivers, key provisioning, and integration with MCP
+remain application responsibilities. MCP tools continue to receive bare NTP
+URIs, so a caller must authenticate and decrypt before dispatch.
+
+Repo tests cover round-trip, wrong-key and tamper rejection, associated-data
+binding, malformed inputs, authenticated sequence handling, replay rejection,
+and bounded reordering. These are implementation tests, not an independent
+security audit or deployment validation. The code is on the parent repository
+branch; the published PyPI release has not yet been updated to include this
+optional extra.
+
+Kho mã chính hiện có wrapper vận chuyển AES-256-GCM tùy chọn cho byte capsule
+đã serialize. Wrapper yêu cầu khóa 32 byte, nonce 96 bit, xác thực dữ liệu liên
+kết do caller cung cấp và giới hạn payload 4 MiB. Envelope cơ bản không tự
+chống phát lại. Envelope có sequence xác thực số thứ tự 64 bit và có thể được
+kiểm tra bằng `ReplayWindow` an toàn giữa các thread trong một tiến trình;
+helper cho phép đảo thứ tự trong giới hạn cửa sổ, đồng thời từ chối bản trùng
+hoặc quá cũ. Trạng thái chỉ ở RAM: lưu bền qua restart, đồng bộ nhiều receiver,
+cấp phát khóa và tích hợp MCP vẫn thuộc về ứng dụng. MCP vẫn nhận NTP URI thô,
+nên caller phải xác thực và giải mã trước khi dispatch.
+
+Test của repo kiểm tra round-trip, sai khóa/sửa ciphertext, gắn associated data,
+input sai định dạng, xác thực sequence, từ chối replay và đảo thứ tự có giới
+hạn. Đây là test triển khai, không phải kiểm toán bảo mật độc lập hay xác nhận
+triển khai thực tế. Mã đã có trên nhánh repo chính; bản PyPI hiện hành chưa được
+cập nhật để chứa optional extra này.
