@@ -63,3 +63,7 @@ The bilingual evidence audit, claim-by-claim verdict, and prioritized repair pla
 ## Long paired validation (1,000 trials/cell)
 
 `benchmarks/space_receiver_longrun.py` runs 10,000 transmissions across K=16/48 × five channel cases. Raw and 4σ receiver use the same draws; 3,000-replicate bootstrap CIs are over paired trial-level Top-1 deltas. At K=48: sparse impulse 53.43%→96.50% (gain +43.07 pp, CI +42.01…+44.11); 16-sample burst 49.47%→91.57% (+42.10 pp, CI +41.68…+42.52); 64-sample burst 15.98%→64.34% (+48.36 pp, CI +47.92…+48.81). AWGN 0 dB remains 73.80% with a CI including zero. At K=16, 64-sample burst is 49.46%→99.17%. Thus clipping is strongly useful for sparse/short burst noise but still does not make long bursts reliable at high load. Synthetic channel only.
+
+## Cross-model alignment under poisoned anchors
+
+`benchmarks/alignment_anchor_poisoning.py` evaluates 16 synthetic cells (d=64/128, d or 2d anchors, 0/10/20/30% corrupted training correspondences), 20 seeds/cell, 256 held-out pairs, 3% embedding noise. At d=64 with 2d anchors and 20% poison, residual-trimmed Procrustes improves held-out cosine 0.815→0.957; at 30% poison, 0.723→0.893. With only d anchors, the full-rank fit cannot trim observations and shows no improvement. Top-1 often saturates at 100%, so cosine exposes degradation hidden by retrieval accuracy. This is synthetic evidence only, not validation on real model pairs.

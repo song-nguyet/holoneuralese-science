@@ -84,6 +84,10 @@ kết quả do nhóm chủ repo chạy cho đến khi bên ngoài tái lập.
    probe suggests: at K=48, a 64-coordinate burst at 12× capsule coordinate
    RMS improves only 15.1%→63.1% with 4σ clipping (residual relative vector
    error remains >1). This is a measured counterexample to “burst-safe.”
+7. A longer paired run (1,000 transmissions/cell) confirms large impulse and
+   short-burst gains with bootstrap CIs, no AWGN gain, and only 64.34% Top‑1
+   for K=48 under 64-sample bursts. The filter helps, but recovery is still
+   not reliable for that high-load case.
 
 All of these are owner-run synthetic experiments. The JSONL artifacts,
 seeds and scripts are in Science Lab; the channel helper and tests are in
@@ -158,6 +162,20 @@ sản phẩm rộng chưa có bằng chứng. Hướng đúng là thu hẹp clai
 quả âm, bắt buộc xác thực đúng chỗ, rồi tái lập trên tác vụ thực và phần cứng
 bên ngoài.
 
+**Anchor-poisoning follow-up / Thử nghiệm anchor bị đầu độc:** In 16 synthetic
+cells, residual trimming improved held-out cosine when anchor count exceeded
+dimension: at d=64, 128 anchors, and 20% corrupted pairs, cosine rose 0.815→0.957;
+at 30% poison, 0.723→0.893. With only d anchors, the full-rank constraint
+prevents dropping observations and trimming gives no gain. Top‑1 saturated in
+many cells, so cosine is the more informative diagnostic. This is a candidate
+robust-fit method, not validation on real model pairs. / Trong 16 ô synthetic,
+cắt theo residual tăng cosine held-out khi số anchor lớn hơn số chiều: d=64,
+128 anchor, 20% cặp bị làm bẩn, cosine tăng 0,815→0,957; 30% tăng
+0,723→0,893. Khi chỉ có đúng d anchor, yêu cầu full-rank không cho phép bỏ
+điểm nên trimming không cải thiện. Top‑1 bão hòa ở nhiều ô, vì vậy cosine
+hữu ích hơn để nhìn ra suy giảm. Đây là hướng ước lượng bền vững cần kiểm tra
+thêm, chưa phải xác nhận trên cặp mô hình thật.
+
 **Additional receiver limit / Giới hạn bổ sung của bộ lọc:** A follow-up
 54-cell study shows the 4σ winsorizer is effective for short strong bursts but
 not long ones at high load: at K=48, 64 coordinates × 12× coordinate RMS gives
@@ -168,7 +186,3 @@ mạnh ngắn nhưng không đủ cho burst dài khi tải cao: K=48, 64 tọa �
 RMS mỗi tọa độ chỉ tăng Top‑1 từ 15,1% lên 63,1%, sai số vector dư vẫn >1,0.
 Hàm phải tiếp tục là tùy chọn; tài liệu không được mô tả nó như biện pháp
 chống burst tổng quát.
-
-### Long-run receiver validation / Xác nhận dài hạn bộ lọc
-
-A paired 1,000-trial/cell run with bootstrap intervals confirms the pattern: K=48 impulse 53.43%→96.50%, 16-sample burst 49.47%→91.57%, while 64-sample burst only 15.98%→64.34%; AWGN 0 dB shows no material gain. / Thí nghiệm ghép cặp 1.000 lượt mỗi ô xác nhận xu hướng: K=48, xung 53,43%→96,50%, burst 16 mẫu 49,47%→91,57%, nhưng burst 64 mẫu chỉ 15,98%→64,34%; AWGN 0 dB không cải thiện đáng kể.
