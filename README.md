@@ -71,3 +71,9 @@ The bilingual evidence audit, claim-by-claim verdict, and prioritized repair pla
 ## Resonator compositional interference
 
 `benchmarks/resonator_compositional_interference.py` tests one full-weight target triple with 0/1/3 half-weight distractor triples (d=512, 40 trials/cell). Exact target recovery for 20-item factor codebooks is 87.5% without distractors and 82.5% with either 1 or 3 distractors. The confidence gate returned no confident nonexistent triple in 240 trials, but can select a real lower-weight distractor: any-real-triple recovery was 90–92.5%, above exact-target recovery. This limits “exact factorization” claims under larger codebooks and multi-triple superposition; the study is synthetic.
+
+## Ten boundary experiments and a fixed confidence bug
+
+`benchmarks/ten_boundary_experiments.py` runs 40 cells / 4,000 seeded trials across branch-weight imbalance, candidate count, near-duplicate symbols, namespace mismatch, same-role collisions, signed overlap, missing branches, summation order, load, and random-input confidence. Highlights: a target branch at half the amplitude of 15 interferers recovered only 35%; a 0.99-cosine near-duplicate candidate reduced Top-1 to 64%; equal-weight same-role collisions selected target/decoy about 48/52; and load Top-1 fell 99.2%→35.0% from K=16→64.
+
+The suite exposed scale-dependent resonator confidence: unnormalized random vectors were falsely confident 100/100 times with similarity >1, while the same directions at unit norm were 0/100. The parent project fixed this at commit `450d2b3475228c8389c9a382e653efccf81d1e1e` by normalizing the input and codebook rows. The rerun was scale invariant and produced 0/100 false-confidence calls for both input scales. This fixes score scaling; confidence calibration on real tasks remains unproven.
