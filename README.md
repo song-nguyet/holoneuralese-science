@@ -222,3 +222,15 @@ codebook/load, and primary paired g4−i4 refine8 Top-1 at K=128. The earlier
 12-seed pilot is disclosed; this is an analysis-locked follow-up, not a blind
 preregistration. The script supports the frozen run with
 `--codebooks 50 --capsules-per-cell 4 --capsule-seed-mode independent`.
+
+## Learned-embedding precision probe
+
+`benchmarks/learned_embedding_precision_frontier.py` accepts a caller-provided
+NPZ of model vectors and records f16/i4/g4 retrieval plus shared-codebook
+index and optional UTF-8 text byte references. It requires a pinned model and
+dataset identifier. No learned-vector file or supported inference runtime was
+available in the current checkout, so the probe has only been smoke-run with
+temporary random vectors to validate the script; **there are no learned-
+embedding measurements or claims yet**. The input contract, byte assumptions
+and conditional bootstrap limits are in
+[`docs/learned_embedding_precision_frontier_protocol.md`](docs/learned_embedding_precision_frontier_protocol.md).
