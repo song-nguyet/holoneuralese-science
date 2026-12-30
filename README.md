@@ -287,3 +287,20 @@ aggregate rows:
 [`benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl`](benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl).
 This adds dataset-domain evidence for one model; it is not an external
 reproduction or model-family generalization result.
+
+### Second encoder: BGE-small on the same AG News pool (2026-12-30)
+
+The preregistered ONNX BGE-small run used normalized CLS pooling on the same
+7,600 text rows and matched MiniLM's codebook/subset seeds. At K=48,
+g4−i4 refine8 Top-1 was +2.22 pp [95% CI −0.55,+5.08], still inconclusive.
+The same-pool MiniLM estimate was +4.09 pp [−0.20,+8.45]; overlapping
+intervals do not establish a model-dependent precision effect. BGE's K=42
+secondary interval is positive, while K=54 is slightly negative; these
+load-specific results are descriptive.
+
+Full bilingual report, model/weight hashes, ONNX-to-card check and limits:
+[`docs/learned_embedding_precision_frontier_bge_agnews.md`](docs/learned_embedding_precision_frontier_bge_agnews.md);
+preregistration:
+[`docs/learned_embedding_bge_agnews_preregistration.md`](docs/learned_embedding_bge_agnews_preregistration.md);
+raw aggregate rows:
+[`benchmarks/learned_embedding_precision_frontier_bge_agnews_results.jsonl`](benchmarks/learned_embedding_precision_frontier_bge_agnews_results.jsonl).
