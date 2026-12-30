@@ -181,3 +181,34 @@ hiểu ngôn ngữ, dịch, paraphrase tự nhiên, căn chỉnh xuyên ngôn ng
 người dùng thật. Điểm identity 100% là kiểm tra biểu diễn, không phải độ chính
 xác ngữ nghĩa. Lượt chạy dùng Python 3.14.10 / Unicode database 16.0.0, mất
 khoảng 20 giây trên máy chạy thí nghiệm.
+
+## Independent-codebook precision frontier (2026-12-30)
+
+`benchmarks/independent_codebook_precision_frontier.py` compares f16, uniform
+i4 and Gaussian Lloyd–Max g4 over 12 independently seeded M=256 unitary
+codebooks, d=1024 and K=112/128/144/160. The role namespace and two capsule
+branch-index/weight draws per K are fixed across codebooks; each precision is
+paired on the same source capsules. Confidence intervals bootstrap the 12
+codebook means, so they measure codebook variation conditional on those fixed
+draws.
+
+Refine8 Top-1, shown as `f16 / i4 / g4`, was 1.000 / 1.000 / 1.000 at K=112;
+0.863 / 0.786 / 0.815 at K=128; 0.377 / 0.349 / 0.348 at K=144; and 0.263 /
+0.246 / 0.267 at K=160. The paired g4−i4 changes were +2.93 percentage points
+(95% CI −5.99…+12.99) at K=128, −0.06 pp (−2.72…+2.55) at K=144, and +2.11 pp
+(+0.23…+3.75) at K=160. The last interval is exploratory and uncorrected for
+the four load comparisons. Mean whole-capsule cosine was about 0.995 for g4
+and 0.990 for i4, with effectively equal serialized size. Better vector
+fidelity did not create a consistent retrieval advantage.
+
+This is a synthetic owner-run study, not external replication or evaluation
+on learned embeddings. The intervals do not include broad capsule-sampling
+uncertainty; only two shared capsule draws were used at each load. Protocol,
+all decoder results, detailed limits and Vietnamese interpretation are in
+[`docs/independent_codebook_precision_frontier.md`](docs/independent_codebook_precision_frontier.md).
+Raw rows are in
+`benchmarks/independent_codebook_precision_frontier_results.jsonl`.
+
+To rerun the script, check out the main HoloNeuralese repository version that
+contains the joint residual decoder and g4 serializer, then from this repo run
+`PYTHONPATH=/path/to/holoneuralese/src python benchmarks/independent_codebook_precision_frontier.py`.
