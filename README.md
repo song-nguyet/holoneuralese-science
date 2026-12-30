@@ -212,3 +212,13 @@ Raw rows are in
 To rerun the script, check out the main HoloNeuralese repository version that
 contains the joint residual decoder and g4 serializer, then from this repo run
 `PYTHONPATH=/path/to/holoneuralese/src python benchmarks/independent_codebook_precision_frontier.py`.
+
+### Prospective follow-up protocol
+
+Before the larger run, the primary contrast and decision language were locked
+in [`docs/precision_frontier_preregistration.md`](docs/precision_frontier_preregistration.md):
+50 codebook seeds, four independently sampled capsule compositions per
+codebook/load, and primary paired g4−i4 refine8 Top-1 at K=128. The earlier
+12-seed pilot is disclosed; this is an analysis-locked follow-up, not a blind
+preregistration. The script supports the frozen run with
+`--codebooks 50 --capsules-per-cell 4 --capsule-seed-mode independent`.
