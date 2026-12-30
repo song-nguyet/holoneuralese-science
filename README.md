@@ -241,12 +241,14 @@ raw rows are in `benchmarks/precision_frontier_50x4_results.jsonl`.
 
 ## Learned-embedding precision probe
 
-`benchmarks/learned_embedding_precision_frontier.py` accepts a caller-provided
-NPZ of model vectors and records f16/i4/g4 retrieval plus shared-codebook
-index and optional UTF-8 text byte references. It requires a pinned model and
-dataset identifier. No learned-vector file or supported inference runtime was
-available in the current checkout, so the probe has only been smoke-run with
-temporary random vectors to validate the script; **there are no learned-
-embedding measurements or claims yet**. The input contract, byte assumptions
-and conditional bootstrap limits are in
+`benchmarks/export_minilm_stsb_test_embeddings.py` now exports 2,552 × 384
+sentence vectors from a pinned MiniLM ONNX checkpoint and the pinned STS-B
+test split through the Android ONNX Runtime AAR and C++ runner. STS-B scores
+are not used. The analysis-locked K=48 g4−i4 comparison is in
+[`docs/learned_embedding_stsb_preregistration.md`](docs/learned_embedding_stsb_preregistration.md).
+The generic f16/i4/g4 and direct index/UTF-8 byte probe is
+`benchmarks/learned_embedding_precision_frontier.py`; its method and limits
+are documented in
 [`docs/learned_embedding_precision_frontier_protocol.md`](docs/learned_embedding_precision_frontier_protocol.md).
+The local NPZ vectors are kept outside this repository; only aggregate
+benchmark rows will be published.
