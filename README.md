@@ -223,6 +223,22 @@ codebook/load, and primary paired g4−i4 refine8 Top-1 at K=128. The earlier
 preregistration. The script supports the frozen run with
 `--codebooks 50 --capsules-per-cell 4 --capsule-seed-mode independent`.
 
+### 50-codebook result
+
+The completed run has 50 codebook seeds × 4 capsule compositions/load, with
+paired f16/i4/g4 round-trips and 10,000-resample bootstrap intervals over
+codebook-group means. At the primary K=128 boundary, refine8 Top-1 was 0.864 /
+0.755 / 0.824 (`f16 / i4 / g4`). The pre-registered g4−i4 contrast was
+**+6.86 pp [95% CI +3.09,+10.64]**, meeting the locked +2 pp materiality rule
+for this synthetic condition. At K=144 the CI includes zero; at K=160 g4's
+gain is under 1 pp; K=112 is at ceiling for all formats. This supports a
+load-specific g4 benefit over i4 in the synthetic unitary codebook family; it
+does not show learned-embedding or external-replication performance.
+
+The full bilingual analysis is in
+[`docs/independent_codebook_precision_frontier_50x4.md`](docs/independent_codebook_precision_frontier_50x4.md);
+raw rows are in `benchmarks/precision_frontier_50x4_results.jsonl`.
+
 ## Learned-embedding precision probe
 
 `benchmarks/learned_embedding_precision_frontier.py` accepts a caller-provided
