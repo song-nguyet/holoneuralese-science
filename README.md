@@ -251,4 +251,20 @@ The generic f16/i4/g4 and direct index/UTF-8 byte probe is
 are documented in
 [`docs/learned_embedding_precision_frontier_protocol.md`](docs/learned_embedding_precision_frontier_protocol.md).
 The local NPZ vectors are kept outside this repository; only aggregate
-benchmark rows will be published.
+benchmark rows are published.
+
+### Learned-embedding result (2026-12-30)
+
+The pinned MiniLM ONNX model produced 2,552 × 384 vectors from the STS-B test
+sentences; score labels were not used. At the analysis-locked K=48 boundary,
+g4−i4 refine8 Top-1 was +1.80 pp [95% CI −2.32,+5.99], which is inconclusive
+and below the +2 pp materiality threshold. The synthetic K=128 gain of +6.86
+pp did not transfer to this learned pool. At K=48 a shared-codebook direct-ID
+baseline uses 112 bytes versus 538 bytes for g4 and is exact by construction.
+
+The full bilingual analysis, model/data/runtime hashes and limitations are in
+[`docs/learned_embedding_precision_frontier_stsb.md`](docs/learned_embedding_precision_frontier_stsb.md);
+aggregate rows are in
+[`benchmarks/learned_embedding_precision_frontier_stsb_results.jsonl`](benchmarks/learned_embedding_precision_frontier_stsb_results.jsonl).
+This is one model and one dataset split, with overlapping subsets; it is not
+independent replication or evidence for arbitrary LLM hidden-state exchange.
