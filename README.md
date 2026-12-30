@@ -268,3 +268,22 @@ aggregate rows are in
 [`benchmarks/learned_embedding_precision_frontier_stsb_results.jsonl`](benchmarks/learned_embedding_precision_frontier_stsb_results.jsonl).
 This is one model and one dataset split, with overlapping subsets; it is not
 independent replication or evidence for arbitrary LLM hidden-state exchange.
+
+### Second dataset-domain follow-up: AG News (2026-12-30)
+
+The preregistered follow-up used all 7,600 unique AG News test texts with the
+same pinned MiniLM checkpoint and the same 50-subset × 4-capsule protocol.
+At K=48, g4−i4 refine8 Top-1 was +4.09 pp [95% CI −0.20,+8.45], so it remains
+inconclusive and misses the +2 pp materiality rule. The point estimate is
+larger than STS-B's +1.80 pp, but the intervals overlap broadly. The 112-byte
+direct-ID baseline remains smaller than the 537.5-byte g4 frame and exact by
+construction under shared-codebook/role-order assumptions.
+
+Full bilingual analysis, checksums and limits:
+[`docs/learned_embedding_precision_frontier_agnews.md`](docs/learned_embedding_precision_frontier_agnews.md);
+preregistration:
+[`docs/learned_embedding_agnews_preregistration.md`](docs/learned_embedding_agnews_preregistration.md);
+aggregate rows:
+[`benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl`](benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl).
+This adds dataset-domain evidence for one model; it is not an external
+reproduction or model-family generalization result.
