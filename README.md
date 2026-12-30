@@ -287,3 +287,38 @@ aggregate rows:
 [`benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl`](benchmarks/learned_embedding_precision_frontier_agnews_results.jsonl).
 This adds dataset-domain evidence for one model; it is not an external
 reproduction or model-family generalization result.
+
+
+## Cross-model capsule transfer: MiniLM → BGE (2026-12-30)
+
+A preregistered owner-run stress test fitted paired-anchor Procrustes maps
+between pinned MiniLM and BGE-small sentence embeddings, then measured real
+multi-role capsule round-trips on 7,600 AG News test texts. At 512 anchors,
+K=32 and g4 encoding, alignment raised refine8 Top-1 by **7.27 percentage
+points [95% CI 6.52, 8.02]** over unaligned MiniLM, exceeding the registered
+5-point materiality threshold. The aligned capsule still reached only
+**9.28%**, compared with **99.67%** for the BGE self-space capsule. Individual
+aligned fp16 vectors reached 100% in the separate nearest-neighbor control.
+This is a positive alignment effect inside a failed practical capsule-transfer
+result; it shows that the held-out individual-vector result does not predict
+successful multi-role superposition.
+
+The full bilingual report and limitations are in
+[`docs/cross_model_capsule_transfer_agnews.md`](docs/cross_model_capsule_transfer_agnews.md);
+the frozen protocol is in
+[`docs/cross_model_capsule_transfer_agnews_preregistration.md`](docs/cross_model_capsule_transfer_agnews_preregistration.md).
+Reproduction code and aggregate-only results are in
+[`benchmarks/cross_model_capsule_transfer_agnews.py`](benchmarks/cross_model_capsule_transfer_agnews.py)
+and [`benchmarks/cross_model_capsule_transfer_agnews_results.jsonl`](benchmarks/cross_model_capsule_transfer_agnews_results.jsonl).
+The BGE exporter and Android ONNX runner are included. Texts and embedding
+vectors remain outside Git.
+
+**VI.** Thí nghiệm đăng ký trước dùng Procrustes với anchor ghép cặp giữa
+MiniLM và BGE-small, sau đó đo truyền capsule nhiều vai trò trên 7.600 tin
+AG News. Ở 512 anchor, K=32, g4, căn chỉnh tăng Top-1 thêm **7,27 điểm phần
+trăm [KTC 95%: 6,52–8,02]** so với MiniLM chưa căn chỉnh, vượt ngưỡng hiệu
+ứng thực tiễn 5 điểm đã đăng ký. Dù vậy capsule đã căn chỉnh chỉ đạt
+**9,28%**, so với **99,67%** của capsule BGE tự thân; vector fp16 riêng lẻ
+đạt 100% ở phép kiểm tra nearest-neighbor. Kết quả cho thấy căn chỉnh vector
+riêng lẻ chưa giữ được hình học chồng chập nhiều vai trò. Báo cáo song ngữ,
+quy trình và dữ liệu tổng hợp được liên kết ở trên.

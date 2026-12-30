@@ -507,3 +507,27 @@ floating-point overshoot. This small-d calibration does not transfer
 automatically to larger codebooks/dimensions. Script/results:
 `benchmarks/resonator_confidence_10k.py` and
 `benchmarks/resonator_confidence_10k_results.jsonl`.
+
+
+## Cross-model capsule-transfer falsification (2026-12-30)
+
+The registered MiniLM→BGE AG News study found a +7.27 pp aligned-minus-unaligned
+refine8 Top-1 effect [95% CI +6.52,+8.02] at 512 anchors/K=32/g4, passing the
+registered +5 pp materiality rule. The practical transfer result remained
+poor: 9.28% aligned capsule Top-1 versus 99.67% for the BGE self-space control;
+the registered −5 pp non-inferiority criterion failed by a wide margin. Direct
+aligned fp16 vectors reached 100% in the isolated-vector control. These data
+support a bounded alignment gain while falsifying the stronger inference that
+isolated vector alignment alone preserves multi-role superposition. See the
+[bilingual report](cross_model_capsule_transfer_agnews.md), frozen
+[preregistration](cross_model_capsule_transfer_agnews_preregistration.md),
+and aggregate-only
+[`JSONL artifact`](../benchmarks/cross_model_capsule_transfer_agnews_results.jsonl).
+
+**VI.** Phép thử AG News MiniLM→BGE đã đăng ký trước cho thấy căn chỉnh tăng
+Top-1 thêm 7,27 điểm phần trăm [KTC 95% 6,52–8,02] tại 512 anchor/K=32/g4,
+vượt ngưỡng hiệu ứng 5 điểm. Nhưng chuyển capsule thực tế vẫn thấp: 9,28%
+so với 99,67% của đối chứng BGE tự thân; tiêu chí không-kém-hơn −5 điểm bị
+trượt xa. Vector fp16 riêng lẻ đạt 100% trong kiểm tra riêng. Dữ liệu ủng hộ
+một lợi ích căn chỉnh có giới hạn và bác bỏ suy luận mạnh hơn rằng khớp vector
+riêng lẻ tự nó bảo toàn chồng chập nhiều vai trò.
