@@ -322,3 +322,16 @@ trăm [KTC 95%: 6,52–8,02]** so với MiniLM chưa căn chỉnh, vượt ngư�
 đạt 100% ở phép kiểm tra nearest-neighbor. Kết quả cho thấy căn chỉnh vector
 riêng lẻ chưa giữ được hình học chồng chập nhiều vai trò. Báo cáo song ngữ,
 quy trình và dữ liệu tổng hợp được liên kết ở trên.
+
+
+## Geometry-aware cross-model capsule transfer (2026-12-31)
+
+The prospective follow-up added E5-small-v2 as a third encoder and used SST-2 movie-review validation text outside the AG News domain. At the registered MiniLM→E5 SST-2 cell (512 anchors, K=32, g4), covariance-whitened Procrustes reached **5.03% Top-1**, below the centered orthogonal map at **9.13%**. The paired difference was **−4.09 percentage points [95% CI −4.94, −3.25]**, opposite the preregistered +5 pp improvement criterion. Whitening raised mean paired cosine from 0.7799 to 0.8484 while lowering direct fp16 nearest-neighbor Top-1 from 99.80% to 93.39%.
+
+The AG News secondary pairs had the same direction: whitened was 3.19 pp below centered Procrustes for BGE and 5.16 pp below for E5. E5 self-space Top-1 was 86.83% at the primary cell. This falsifies the tested shrinkage-whitening repair under these protocols; it does not rule out all non-orthogonal maps.
+
+Full bilingual report: [docs/geometry_aware_cross_model_ood.md](docs/geometry_aware_cross_model_ood.md). Frozen protocol and numerical amendment: [docs/geometry_aware_cross_model_ood_preregistration.md](docs/geometry_aware_cross_model_ood_preregistration.md). The runner and aggregate-only JSONL are in benchmarks/geometry_aware_cross_model_ood.py and benchmarks/geometry_aware_cross_model_ood_results.jsonl. The artifact contains 5,000 per-replicate cell rows, 100 summaries and 54 paired contrasts; texts, labels and vectors remain outside Git.
+
+**VI.** Thí nghiệm theo dõi thêm encoder E5-small-v2 và tập câu đánh giá phim SST-2, ngoài miền tin tức AG News. Ở ô MiniLM→E5 đã đăng ký (512 anchor, K=32, g4), Procrustes whitening đạt **5,03% Top-1**, thấp hơn ánh xạ trực giao có tâm (**9,13%**). Chênh lệch ghép cặp là **−4,09 điểm phần trăm [KTC 95% −4,94 đến −3,25]**, ngược với tiêu chí cải thiện +5 điểm đã đăng ký. Whitening làm cosine trung bình tăng từ 0,7799 lên 0,8484 nhưng làm Top-1 của vector fp16 riêng lẻ giảm từ 99,80% xuống 93,39%.
+
+Hai cặp phụ trên AG News cũng cùng chiều: whitening thấp hơn 3,19 điểm so với Procrustes có tâm cho BGE và 5,16 điểm cho E5. E5 tự thân đạt 86,83% Top-1 ở ô chính. Kết quả bác bỏ cách sửa whitening co phương sai đã thử trong protocol này, chưa bác bỏ mọi phép ánh xạ phi trực giao.

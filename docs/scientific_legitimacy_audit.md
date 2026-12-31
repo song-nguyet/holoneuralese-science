@@ -531,3 +531,10 @@ so với 99,67% của đối chứng BGE tự thân; tiêu chí không-kém-hơn
 trượt xa. Vector fp16 riêng lẻ đạt 100% trong kiểm tra riêng. Dữ liệu ủng hộ
 một lợi ích căn chỉnh có giới hạn và bác bỏ suy luận mạnh hơn rằng khớp vector
 riêng lẻ tự nó bảo toàn chồng chập nhiều vai trò.
+
+
+## Geometry-aware cross-model falsification (2026-12-31)
+
+A prospective MiniLM→E5 follow-up on SST-2 validation text tested a shrinkage-whitened Procrustes map against centered orthogonal Procrustes. At 512 anchors/K=32/g4, whitening scored 5.03% Top-1 versus 9.13%; paired delta was −4.09 pp [95% CI −4.94,−3.25], opposite the registered +5 pp improvement rule. It raised paired cosine while reducing isolated fp16-vector identity recovery. AG News→BGE and AG News→E5 secondary comparisons had the same direction. This falsifies the tested map under the pinned pools, not every learned or nonlinear map. See the [bilingual report](geometry_aware_cross_model_ood.md) and [preregistration](geometry_aware_cross_model_ood_preregistration.md).
+
+**VI.** Phép thử MiniLM→E5 trên SST-2 đã đăng ký trước so sánh Procrustes whitening co phương sai với Procrustes trực giao có tâm. Ở 512 anchor/K=32/g4, whitening đạt 5,03% Top-1 so với 9,13%; delta ghép cặp −4,09 điểm phần trăm [KTC 95% −4,94 đến −3,25], ngược với tiêu chí cải thiện +5 điểm. Cosine tăng nhưng truy xuất đúng vector fp16 riêng lẻ giảm. Hai so sánh phụ AG News→BGE và AG News→E5 cũng cùng chiều. Kết quả bác bỏ phép ánh xạ đã thử trên các pool đã pin, không phải mọi phương pháp học được hay phi tuyến.
