@@ -36,6 +36,10 @@ Scripts use fixed seeds and print JSONL records. Existing result files are retai
 
 Code and protocol: [song-nguyet/holoneuralese](https://github.com/song-nguyet/holoneuralese). The project README links here for experiment artifacts and detailed reports. File an issue here for replication disputes or alternative baselines.
 
+## Banking77-trained CCA domain portability (protocol locked 2027-01-01)
+
+The next study fits rank-32 CCA and centered-forward Procrustes using only 512 paired Banking77 anchors per replicate, freezes both maps, then evaluates candidate codebooks on Banking77, SST-2 and AG News. Primary endpoint: SST-2/E5, K=32/g4, CCA minus centered-forward; the registered materiality threshold is +5 pp. E5 self-space is a secondary −5 pp non-inferiority check. Outcomes have not been computed. SST-2 was used by earlier project studies, so this is not an independent replication. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_banking77_domain_portability_preregistration.md).
+
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
