@@ -42,7 +42,7 @@ The experiment fitted rank-32 CCA and centered-forward Procrustes using only 512
 
 ## Balanced multi-domain CCA leave-one-domain-out test (protocol locked 2027-01-02)
 
-This preregistered study holds one of Banking77, SST-2 or AG News entirely out of map fitting. It compares rank-32 CCA fitted on 256 paired anchors from each of the other two domains with separate 512-anchor fits from either source domain. The primary SST-2/E5/K=32 endpoint is balanced-mixture CCA minus the mean of the two single-source CCA scores, with a prespecified +5 pp materiality threshold. Outcomes have not been computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo_preregistration.md).
+This leave-one-domain-out study held one of Banking77, SST-2 or AG News entirely out of map fitting. It compared rank-32 CCA fitted on 256 paired anchors from each of the other two domains with separate 512-anchor fits from either source. On the primary SST-2/E5/K=32 endpoint, balanced CCA scored **7.078%** and exceeded the mean single-source CCA score by **+1.352 pp [95% CI +0.641, +2.102]**, below the registered +5 pp threshold. It did not clearly beat AG-News-only CCA and remained **78.734 pp below E5 self-space**. Balanced CCA beat balanced Procrustes by **+3.734 pp [2.891, 4.547]**. See the [bilingual report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo.md), [locked protocol](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo_preregistration.md), [runner](benchmarks/cca_balanced_multidomain_lodo.py), and [raw aggregate JSONL](benchmarks/cca_balanced_multidomain_lodo_results.jsonl).
 
 ## License
 
