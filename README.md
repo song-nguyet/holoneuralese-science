@@ -40,6 +40,10 @@ Code and protocol: [song-nguyet/holoneuralese](https://github.com/song-nguyet/ho
 
 The experiment fitted rank-32 CCA and centered-forward Procrustes using only 512 paired Banking77 anchors per replicate, froze both maps, then evaluated candidate codebooks on Banking77, SST-2 and AG News. At the primary SST-2/E5/K=32/g4 endpoint, CCA scored **3.938%** versus **2.016%** for centered-forward, a paired **+1.922 pp [95% CI +1.172, +2.688]** over 50 replicates. This is a directional but sub-material gain relative to the preregistered +5 pp threshold; CCA remained **83.938 pp below E5 self-space**. The Banking77/E5 in-domain gain was **+47.141 pp**, so the large effect did not transfer at the same scale. SST-2 appeared in earlier project studies; this is owner-run identity-retrieval evidence, not independent replication. See the [bilingual report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_banking77_domain_portability.md), [frozen protocol](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_banking77_domain_portability_preregistration.md), [runner](benchmarks/cca_banking77_train_domain_portability.py), and [aggregate result JSONL](benchmarks/cca_banking77_train_domain_portability_results.jsonl).
 
+## Balanced multi-domain CCA leave-one-domain-out test (protocol locked 2027-01-02)
+
+This preregistered study holds one of Banking77, SST-2 or AG News entirely out of map fitting. It compares rank-32 CCA fitted on 256 paired anchors from each of the other two domains with separate 512-anchor fits from either source domain. The primary SST-2/E5/K=32 endpoint is balanced-mixture CCA minus the mean of the two single-source CCA scores, with a prespecified +5 pp materiality threshold. Outcomes have not been computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo_preregistration.md).
+
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
