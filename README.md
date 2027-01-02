@@ -52,6 +52,10 @@ This preregistered stress test fit CCA r=32 and centered Procrustes at five Bank
 
 This sensitivity study fit rank-32 CCA on the same 512 Banking77 anchors at five frozen covariance-shrinkage coefficients (`rho = 0.001, 0.01, 0.05, 0.25, 1.0`) and applied each map to shared candidates from Banking77, SST-2 and AG News. The primary ±5 pp equivalence rule failed: at Banking77/E5/K=32, rho=.001 scored **55.719%** versus **80.938%** at rho=.05 (−25.219 pp [95% CI −27.641, −22.766]); rho=1.0 changed the point estimate by **+4.031 pp** [1.828, 6.219], with its CI extending past +5 pp. The full five-rho range was **31.016 pp** on Banking77. All five settings still beat centered Procrustes on that pool at K=32. See the [bilingual report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_shrinkage_sensitivity.md), [locked protocol](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_shrinkage_sensitivity_preregistration.md), [runner](benchmarks/cca_shrinkage_sensitivity.py), and [aggregate JSONL](benchmarks/cca_shrinkage_sensitivity_results.jsonl).
 
+## CCA paired-anchor budget (protocol locked 2027-01-02)
+
+The next preregistered sample-complexity study fits rank-32 CCA with 64, 128, 256, 512 and 1,024 nested Banking77 anchor pairs. Candidate IDs are fixed across anchor counts and evaluated on Banking77, SST-2 and AG News. The primary endpoint is CCA minus centered-forward Procrustes at Banking77/E5/K=32 with 256 anchors; the material-gain threshold is +5 pp. Outcomes are not yet computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_anchor_budget_preregistration.md).
+
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
