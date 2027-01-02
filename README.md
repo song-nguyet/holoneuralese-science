@@ -54,7 +54,7 @@ This sensitivity study fit rank-32 CCA on the same 512 Banking77 anchors at five
 
 ## CCA paired-anchor budget (protocol locked 2027-01-02)
 
-The next preregistered sample-complexity study fits rank-32 CCA with 64, 128, 256, 512 and 1,024 nested Banking77 anchor pairs. Candidate IDs are fixed across anchor counts and evaluated on Banking77, SST-2 and AG News. The primary endpoint is CCA minus centered-forward Procrustes at Banking77/E5/K=32 with 256 anchors; the material-gain threshold is +5 pp. Outcomes are not yet computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_anchor_budget_preregistration.md).
+With 50 preregistered paired replicates, the primary Banking77/E5/K=32/g4 endpoint at 256 anchors gave CCA r=32 62.469% codebook-ID Top-1 versus 26.000% for centered-forward Procrustes: +36.469 pp (paired 95% CI +33.562 to +39.391; positive in 50/50 replicates), exceeding the registered +5 pp material-gain threshold. CCA at 256 anchors was still 18.781 pp below its 512-anchor reference. Secondary gains were +0.609…+2.141 pp on SST-2 and +1.000…+2.906 pp on AG News; absolute cross-domain retrieval remained low. This is codebook-ID retrieval, not task accuracy or general interoperability. See the [bilingual result report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_anchor_budget.md), [locked preregistration](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_anchor_budget_preregistration.md), [runner](benchmarks/cca_anchor_budget.py), and [JSONL measurements](benchmarks/cca_anchor_budget_results.jsonl).
 
 ## License
 
