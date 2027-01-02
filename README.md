@@ -44,6 +44,10 @@ The experiment fitted rank-32 CCA and centered-forward Procrustes using only 512
 
 This leave-one-domain-out study held one of Banking77, SST-2 or AG News entirely out of map fitting. It compared rank-32 CCA fitted on 256 paired anchors from each of the other two domains with separate 512-anchor fits from either source. On the primary SST-2/E5/K=32 endpoint, balanced CCA scored **7.078%** and exceeded the mean single-source CCA score by **+1.352 pp [95% CI +0.641, +2.102]**, below the registered +5 pp threshold. It did not clearly beat AG-News-only CCA and remained **78.734 pp below E5 self-space**. Balanced CCA beat balanced Procrustes by **+3.734 pp [2.891, 4.547]**. See the [bilingual report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo.md), [locked protocol](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_balanced_multidomain_lodo_preregistration.md), [runner](benchmarks/cca_balanced_multidomain_lodo.py), and [raw aggregate JSONL](benchmarks/cca_balanced_multidomain_lodo_results.jsonl).
 
+## Real-embedding CCA anchor-corruption test (protocol locked 2027-01-02)
+
+This preregistered stress test fits CCA r=32 and centered Procrustes at five Banking77 anchor-corruption levels: 0, 26, 51, 102 or 205 mismatched E5 partners among 512 anchors. It evaluates fixed candidate pools from Banking77, SST-2 and AG News. Primary endpoint: 20% corruption, Banking77/E5/K=32, CCA minus centered-forward Procrustes; the +5 pp threshold and E5 self-space non-inferiority check are fixed in advance. Outcomes have not been computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_real_anchor_corruption_preregistration.md).
+
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
