@@ -48,6 +48,10 @@ This leave-one-domain-out study held one of Banking77, SST-2 or AG News entirely
 
 This preregistered stress test fit CCA r=32 and centered Procrustes at five Banking77 anchor-corruption levels: 0, 26, 51, 102 or 205 mismatched E5 partners among 512 anchors. It evaluated fixed candidate pools from Banking77, SST-2 and AG News. At the primary 20%-corruption Banking77/E5/K=32/g4 endpoint, CCA scored **38.734%** versus **25.125%** for centered-forward, paired gain **+13.609 pp [95% CI +11.312, +15.922]**, positive in 48/50 replicates and above the +5 pp materiality rule. CCA fell **42.516 pp** versus its clean-anchor score and remained **44.094 pp below E5 self-space**. At 40% corruption, CCA's +1.094 pp advantage had a CI including zero. This supports a relative advantage through 20% under this controlled derangement, with substantial absolute degradation. See the [bilingual report](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_real_anchor_corruption.md), [locked protocol](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_real_anchor_corruption_preregistration.md), [runner](benchmarks/cca_real_anchor_corruption.py), and [raw aggregate JSONL](benchmarks/cca_real_anchor_corruption_results.jsonl).
 
+## CCA covariance-shrinkage sensitivity (protocol locked 2027-01-02)
+
+The next sensitivity study fits rank-32 CCA on the same 512 Banking77 anchors at five frozen covariance-shrinkage coefficients (`rho = 0.001, 0.01, 0.05, 0.25, 1.0`), then applies each map to shared candidates from Banking77, SST-2 and AG News. Its primary rule asks whether both extreme coefficients stay within ±5 pp of the established rho=0.05 reference at Banking77/E5/K=32. Outcomes are not yet computed. See the [bilingual preregistration in HoloNeuralese](https://github.com/song-nguyet/holoneuralese/blob/main/docs/cca_shrinkage_sensitivity_preregistration.md).
+
 ## License
 
 MIT, matching the parent project. Experiment results are provided for reproducibility; scripts are the authoritative measurement definitions.
